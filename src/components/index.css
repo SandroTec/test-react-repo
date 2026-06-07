@@ -12,6 +12,9 @@
 
 .shopping-cart-container {
     width: 20vw;
+    background: #5230fd;
+    color: white;
+    padding: 24px;
 }
 
 @media (max-width: 850px) {
