@@ -12,13 +12,19 @@ class App extends Component {
      } 
 
 
-    addItem = (amaount, title, price) => {
+    addItem = (amount, title, price) => {
         let currentItems = this.state.items;
-        currentItems.push ({
-            amaount,
-            title,
-            price
-        });
+
+        let existingItem = this.state.items.find(item => item.title == title);
+        if (existingItem) {
+            existingItem.amount++;
+        } else {
+            currentItems.push ({
+                amount,
+                title,
+                price
+            });
+        }
         this.setState ({items: currentItems})
         console.log(this.state);
     }
@@ -30,11 +36,11 @@ class App extends Component {
                 <Navbar />
                 <div className='content-window'>
                     <div className='product-container-row'>
-                        <Product onAdd={() => this.addItem(1, 'Tomaten', 1.99)} title="Tomaten" description="Reife Tomaten" buttonText="In den Warenkorb" imgSrc="../assets/img/" />
-                        <Product onAdd={() => this.addItem(1, 'Äpfel', 2.99)}  title="Äpfel" description="Süße Äpfel" buttonText="In den Warenkorb" />
-                        <Product onAdd={() => this.addItem(1, 'Bananen', 1.99)}  title="Bananen" description="Reife Bananen" buttonText="In den Warenkorb" />
+                        <Product onAdd={() => this.addItem(1, 'Tomaten', 1.99)} title="Tomaten" description="Reife Tomaten" buttonText="In den Warenkorb" imgSrc="Tomaten.jpg" />
+                        <Product onAdd={() => this.addItem(1, 'Äpfel', 2.99)}  title="Äpfel" description="Süße Äpfel" buttonText="In den Warenkorb" imgSrc="Apfel.jpg" />
+                        <Product onAdd={() => this.addItem(1, 'Bananen', 1.99)}  title="Bananen" description="Reife Bananen" buttonText="In den Warenkorb" imgSrc="Bananen.jpg" />
                     </div>
-                    <ShoppingCart />
+                    <ShoppingCart items={this.state.items} />
                 </div>
             </React.Fragment>
         );
